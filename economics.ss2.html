@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT Examination</title>
+    <style>
+        /* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f4;
+    text-align: center;
+    padding: 20px;
+    color: #222;
+}
+
+.container {
+    width: 90%;
+    max-width: 720px;
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+    margin: 16px auto;
+    text-align: left;
+}
+.result-box {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.12);
+  text-align: center;
+  animation: fadeIn .5s ease;
+}
+
+.score-text {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.review-list {
+  text-align: left;
+  margin-top: 15px;
+  padding-left: 18px;
+}
+
+.review-list li {
+  margin-bottom: 14px;
+}
+
+.correct { color: #27ae60; font-weight: 600; }
+.incorrect { color: #c0392b; font-weight: 600; }
+
+.next-student-btn {
+  display: block;
+  margin: 20px auto 0 auto;
+  padding: 12px 28px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.next-student-btn:hover {
+  background: #1e8449;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+#quiz-container {
+    margin-bottom: 12px;
+}
+
+#question {
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+/* Shared style for Previous & Next */
+.nav-btn {
+    background: #3498db;
+    color: white;
+    padding: 11px 22px;
+    border: none;
+    display: flex;
+    justify-content: space-evenly;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+/* Highlight selected answer */
+.option-btn.selected {
+    background: #27ae60 !important;  /* Purple highlight */
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+}
+
+/* Hover animation */
+.nav-btn:hover {
+    background: #217dbb;
+    transform: translateY(-2px);
+}
+
+/* BIG Submit Button */
+.submit-btn {
+    background: #e74c3c;
+    color: #fff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 17px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: 0.25s ease;
+}
+
+/* Submit Hover Effect */
+.submit-btn:hover {
+    background: #c0392b;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+    transform: translateY(-3px);
+}
+
+/* Make buttons responsive on phones */
+@media (max-width: 480px) {
+    .nav-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.option-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    background: #3498db;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    text-align: left;
+}
+
+.option-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+}
+
+.option-btn.selected { opacity: 0.95; }
+.option-btn.correct { background: #2ecc71 !important; }
+.option-btn.incorrect { background: #e74c3c !important; }
+
+#btn {
+    background: #e74c3c;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#timer {
+    font-size: 16px;
+    font-weight: 700;
+    color: #c0392b;
+    text-align: right;
+}
+
+.leaderboard { width:100%; border-collapse: collapse; margin-top: 12px; }
+.leaderboard th, .leaderboard td { border: 1px solid #e1e1e1; padding: 8px 10px; text-align: left; }
+.leaderboard th { background: #fafafa; }
+
+/* Leaderboard hidden by default; Admin must reveal */
+#leaderboard { display: none; }
+
+#admin-btn { background:#2d3436; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer }
+
+.review-list { padding-left: 18px; }
+.review-list .q-text { font-weight: 600; margin-bottom: 6px; }
+.q-answers { margin-bottom: 12px; }
+.ok { color: #2ecc71; font-weight: 600 }
+.bad { color: #e74c3c; font-weight: 600 }
+/* Shake animation on click */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+  75% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+.option-btn.shake {
+  animation: shake 0.25s;
+}
+
+
+@media (min-width: 640px) {
+    #options { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 420px) {
+    .container { padding: 14px; }
+    .option-btn { font-size: 14px; padding: 10px; }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="startScreen" style="text-align:center;">
+    <h2>Enter Your Details</h2>
+
+    <input id="studentName" type="text" placeholder="Full Name" style="width:90%;padding:10px;margin-top:8px;">
+    <input id="studentClass" type="text" placeholder="Class (e.g., SS2)" style="width:90%;padding:10px;margin-top:8px;">
+    <input id="studentDept" type="text" placeholder="Department (optional)" style="width:90%;padding:10px;margin-top:8px;">
+    <input id="studentSubject" type="text" placeholder="Subject (optional)" style="width:90%;padding:10px;margin-top:8px;">
+
+    <button onclick="startExam()" style="margin-top:12px;background:#27ae60;color:white;border:none;padding:10px 18px;border-radius:6px;cursor:pointer;">Start Test</button>
+</div>
+
+        <h1>CBT Examination</h1>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div>
+                <div id="calculator-btn" style="
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background: #007bff;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 9999;
+" onclick="toggleCalculator()">Calculator</div>
+
+            </div>
+            <button id="admin-btn" onclick="promptAdmin()" style="background:#2d3436;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer">Admin View</button>
+            <input type="file" accept="image/*" id="logoUpload" style="display:none;" onchange="uploadLogo(event)">
+        </div>
+        
+        <div id="quiz-container" style="display: none;">
+            <p id="studentDisplay" style="font-weight:600; margin-bottom:12px;"></p>
+<p id="question">Loading...</p>
+
+            <p id="question">Loading...</p>
+            <div id="options"></div>
+           <audio id="clickSound">
+  <source src="https://www.fesliyanstudios.com/play-mp3/387" type="audio/mpeg">
+</audio>
+
+<div class="nav-buttons">
+    <button class="nav-btn prev" onclick="prevQuestion()">Previous</button>
+    <button class="submit-btn" onclick="endQuiz()">Submit</button>
+    <button class="nav-btn next" id="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+
+
+        </div>
+        <p id="timer">Time Left: <span id="time">15:00</span></p>
+        <p id="score"></p>
+        <div id="leaderboard" style="display: none;">
+            <h3>Leaderboard</h3>
+            <div id="score-list"></div>
+        </div>
+    <div id="calculator" style="
+    position: fixed;
+    top: 70px;
+    right: 15px;
+    width: 200px;
+    padding: 12px;
+    background: white;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    display: none;
+    z-index: 9999;
+">
+    <input type="text" id="calc-display" style="width: 100%; padding: 8px; font-size: 18px; margin-bottom: 8px; text-align:right;">
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;">
+        <button onclick="pressButton('7')">7</button>
+        <button onclick="pressButton('8')">8</button>
+        <button onclick="pressButton('9')">9</button>
+        <button onclick="pressButton('/')">÷</button>
+
+        <button onclick="pressButton('4')">4</button>
+        <button onclick="pressButton('5')">5</button>
+        <button onclick="pressButton('6')">6</button>
+        <button onclick="pressButton('*')">×</button>
+
+        <button onclick="pressButton('1')">1</button>
+        <button onclick="pressButton('2')">2</button>
+        <button onclick="pressButton('3')">3</button>
+        <button onclick="pressButton('-')">−</button>
+
+        <button onclick="pressButton('0')">0</button>
+        <button onclick="pressButton('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="pressButton('+')">+</button>
+
+        <button onclick="clearCalc()" style="grid-column: span 4; background:#dc3545; color:white;">Clear</button>
+    </div>
+</div>
+
+
+<script>
+// Quiz data
+
+    let questions = [
+{
+    question: "Fiscal policy refers to the use of government:",
+    options: [
+        "Population policy",
+        "Revenue and expenditure",
+        "Trade policy",
+        "Price policy"
+    ],
+    answer: 1
+},
+{
+    question: "A compulsory levy imposed by government on individuals and firms is called:",
+    options: [
+        "Budget",
+        "Tax",
+        "Subsidy",
+        "Loan"
+    ],
+    answer: 1
+},
+{
+    question: "A budget is:",
+    options: [
+        "A statement of assets and liabilities",
+        "A statement of expected revenue and expenditure",
+        "A list of taxes collected",
+        "A national account"
+    ],
+    answer: 1
+},
+{
+    question: "National debt refers to:",
+    options: [
+        "Money owed by citizens",
+        "Money owed by government",
+        "Money saved by government",
+        "Money spent by firms"
+    ],
+    answer: 1
+},
+{
+    question: "National income accounting deals with the measurement of:",
+    options: [
+        "Population growth",
+        "National output and income",
+        "Tax rates",
+        "Government debt only"
+    ],
+    answer: 1
+},
+{
+    question: "Which of the following is a direct tax?",
+    options: [
+        "Value Added Tax (VAT)",
+        "Customs Duty",
+        "Personal Income Tax",
+        "Excise Duty"
+    ],
+    answer: 2
+},
+{
+    question: "Government expenditure can be classified into:",
+    options: [
+        "Internal and external",
+        "Capital and recurrent",
+        "Public and private",
+        "Direct and indirect"
+    ],
+    answer: 1
+},
+{
+    question: "A surplus budget occurs when:",
+    options: [
+        "Expenditure exceeds revenue",
+        "Revenue equals expenditure",
+        "Revenue exceeds expenditure",
+        "Revenue is zero"
+    ],
+    answer: 2
+},
+{
+    question: "The borrowing of government from foreign countries contributes to:",
+    options: [
+        "National income",
+        "National debt",
+        "Tax revenue",
+        "Budget surplus"
+    ],
+    answer: 1
+},
+{
+    question: "An example of an indirect tax is:",
+    options: [
+        "Company Income Tax",
+        "Personal Income Tax",
+        "VAT",
+        "Property Tax"
+    ],
+    answer: 2
+},
+{
+    question: "Expansionary fiscal policy aims at:",
+    options: [
+        "Reducing economic activities",
+        "Increasing aggregate demand",
+        "Reducing employment",
+        "Increasing imports"
+    ],
+    answer: 1
+},
+{
+    question: "The main source of government revenue is:",
+    options: [
+        "Donations",
+        "Taxes",
+        "Gifts",
+        "Fines only"
+    ],
+    answer: 1
+},
+{
+    question: "A deficit budget occurs when:",
+    options: [
+        "Revenue exceeds expenditure",
+        "Expenditure exceeds revenue",
+        "Revenue equals expenditure",
+        "Taxes are reduced"
+    ],
+    answer: 1
+},
+{
+    question: "National income is the:",
+    options: [
+        "Total value of goods imported",
+        "Total income earned in an economy in a year",
+        "Government revenue only",
+        "Income of workers only"
+    ],
+    answer: 1
+},
+{
+    question: "Which of the following is NOT a function of taxation?",
+    options: [
+        "Revenue generation",
+        "Income redistribution",
+        "Economic stabilization",
+        "Population census"
+    ],
+    answer: 3
+},
+{
+    question: "Internal debt is debt owed to:",
+    options: [
+        "Foreign governments",
+        "International organizations",
+        "Citizens and institutions within the country",
+        "Tourists"
+    ],
+    answer: 2
+},
+{
+    question: "Government spending on roads and bridges is:",
+    options: [
+        "Recurrent expenditure",
+        "Capital expenditure",
+        "Transfer payment",
+        "Tax expenditure"
+    ],
+    answer: 1
+},
+{
+    question: "A balanced budget occurs when:",
+    options: [
+        "Revenue exceeds expenditure",
+        "Expenditure exceeds revenue",
+        "Revenue equals expenditure",
+        "Debt equals income"
+    ],
+    answer: 2
+},
+{
+    question: "GDP stands for:",
+    options: [
+        "Gross Domestic Product",
+        "General Domestic Production",
+        "Gross Development Plan",
+        "Government Domestic Product"
+    ],
+    answer: 0
+},
+{
+    question: "Tax evasion means:",
+    options: [
+        "Lawful reduction of tax",
+        "Illegal refusal to pay tax",
+        "Payment of tax in advance",
+        "Collection of tax"
+    ],
+    answer: 1
+},
+{
+    question: "Which of the following is a purpose of fiscal policy?",
+    options: [
+        "Economic stability",
+        "Population control",
+        "Weather forecasting",
+        "Mapping"
+    ],
+    answer: 0
+},
+{
+    question: "Customs duty is charged on:",
+    options: [
+        "Salaries",
+        "Imports and exports",
+        "Houses",
+        "Farmland"
+    ],
+    answer: 1
+},
+{
+    question: "External debt is debt owed to:",
+    options: [
+        "Local banks only",
+        "Citizens",
+        "Foreign lenders",
+        "Workers"
+    ],
+    answer: 2
+},
+{
+    question: "The income method is used in calculating:",
+    options: [
+        "Tax rate",
+        "National income",
+        "Budget deficit",
+        "National debt"
+    ],
+    answer: 1
+},
+{
+    question: "Recurrent expenditure includes:",
+    options: [
+        "Building highways",
+        "Construction of airports",
+        "Payment of salaries",
+        "Building dams"
+    ],
+    answer: 2
+},
+{
+    question: "One effect of excessive national debt is:",
+    options: [
+        "Economic burden",
+        "Higher savings",
+        "Increased exports automatically",
+        "Reduced expenditure"
+    ],
+    answer: 0
+},
+{
+    question: "VAT is charged on:",
+    options: [
+        "Goods and services",
+        "Personal income only",
+        "Land only",
+        "Exports only"
+    ],
+    answer: 0
+},
+{
+    question: "The expenditure method measures national income by adding:",
+    options: [
+        "All taxes",
+        "All savings",
+        "Total spending on goods and services",
+        "All imports only"
+    ],
+    answer: 2
+},
+{
+    question: "Tax avoidance is:",
+    options: [
+        "Illegal non-payment of tax",
+        "Legal reduction of tax liability",
+        "Forgery of tax documents",
+        "Smuggling"
+    ],
+    answer: 1
+},
+{
+    question: "Fiscal policy is formulated and implemented by the:",
+    options: [
+        "Central Bank alone",
+        "Government",
+        "Commercial Banks",
+        "Stock Exchange"
+    ],
+    answer: 1
+}
+];
+// Shuffle helper
+function shuffle(a) { return a.sort(() => Math.random() - 0.5); }
+
+questions = shuffle(questions);
+let currentQuestionIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let timeLeft = 1600;
+let score = 0;
+let timerInterval;
+let studentName = "";
+let studentClass = "";
+let studentDept = "";
+let studentSubject = "";
+
+const ADMIN_PASS = "excelhub2025";  // ← your new admin password
+
+
+function startExam() {
+  studentName = document.getElementById("studentName").value.trim();
+  studentClass = document.getElementById("studentClass").value.trim();
+  studentDept = document.getElementById("studentDept").value.trim();
+  studentSubject = document.getElementById("studentSubject").value.trim();
+
+  if (studentName === "" || studentClass === "" || studentDept==="" || studentSubject==="/") {
+    alert("Please fill in the form before starting.");
+    return;
+  }
+
+  // Hide start screen and show quiz
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("quiz-container").style.display = "block";
+
+  // Show student details during quiz
+  document.getElementById("studentDisplay").innerText = 
+    `${studentName} | ${studentClass}${studentDept ? " | " + studentDept : ""}${studentSubject ? " | " + studentSubject : ""}`;
+
+  startTimer();
+  loadQuestion();
+}
+
+// Format time (MM:SS)
+function formatTime(s) {
+  const m = Math.floor(s / 60), sec = s % 100;
+  return `${m}:${sec < 60 ? "0" : ""}${sec}`;
+}
+function loadQuestion() {
+  if (currentQuestionIndex >= questions.length) return endQuiz();
+
+  const q = questions[currentQuestionIndex];
+  document.getElementById("question").innerText = `Q${currentQuestionIndex + 1}. ${q.question}`;
+
+  const optionsEl = document.getElementById("options");
+  optionsEl.innerHTML = "";
+
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.innerText = opt;
+    btn.onclick = () => selectOption(opt, btn);
+
+    if (userAnswers[currentQuestionIndex] === opt) btn.classList.add("selected");
+
+    optionsEl.appendChild(btn);
+  });
+  
+
+  // SHOW/HIDE BUTTONS
+  const nextBtn = document.getElementById("next-btn");
+  const prevBtn = document.querySelector(".nav-btn.prev");
+  const submitBtn = document.querySelector(".submit-btn");
+
+  // Show Previous if not on first question
+  prevBtn.style.display = currentQuestionIndex > 0 ? "inline-block" : "none";
+
+  // Show Next only if NOT last question
+  if (currentQuestionIndex < questions.length - 1) {
+    nextBtn.style.display = "inline-block";
+    submitBtn.style.display = "none";
+  } else {
+    // On last question → hide Next, show Submit
+    nextBtn.style.display = "none";
+    submitBtn.style.display = "inline-block";
+  }
+}
+function selectOption(selected, btn) {
+    // play click sound if present
+    let sound = document.getElementById("clickSound");
+    if (sound) sound.play();
+
+    // Save selected answer
+    userAnswers[currentQuestionIndex] = selected;
+
+    // Remove highlight from all option buttons
+    document.querySelectorAll(".option-btn").forEach(b => {
+        b.classList.remove("selected");
+    });
+
+    // Highlight newly selected button
+    btn.classList.add("selected");
+
+    // Shake animation for feedback
+    btn.classList.remove("shake");
+    void btn.offsetWidth;
+    btn.classList.add("shake");
+}
+function toggleCalculator() {
+  let calc = document.getElementById("calculator");
+  calc.style.display = (calc.style.display === "none") ? "block" : "none";
+}
+
+function pressButton(value) {
+  document.getElementById("calc-display").value += value;
+}
+
+function calculate() {
+  try {
+    document.getElementById("calc-display").value = eval(document.getElementById("calc-display").value);
+  } catch (e) {
+    document.getElementById("calc-display").value = "Error";
+  }
+}
+
+function clearCalc() {
+  document.getElementById("calc-display").value = "";
+}
+
+function promptAdmin() {
+    const pass = prompt('Enter admin password to view leaderboard:');
+    if (!pass) return;
+    if (pass === ADMIN_PASS) {
+        adminVisible = false;
+        document.getElementById('leaderboard').style.display = 'block';
+        displayLeaderboard();
+        document.getElementById('admin-btn').innerText = 'Hide Leaderboard';
+        document.getElementById('admin-btn').onclick = hideLeaderboard;
+    } else {
+        alert('Incorrect password');
+    }
+}
+
+// NEXT button
+function nextQuestion() {
+  if (currentQuestionIndex < questions.length - 1) {
+    currentQuestionIndex++;
+    loadQuestion();
+  } else {
+    endQuiz();
+  }
+}
+
+// PREVIOUS button
+function prevQuestion() {
+  if (currentQuestionIndex > 0) {
+    currentQuestionIndex--;
+    loadQuestion();
+  }
+}
+
+// Timer
+function startTimer() {
+  document.getElementById("time").innerText = formatTime(timeLeft);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    if (timeLeft < 0) return endQuiz();
+    document.getElementById("time").innerText = formatTime(timeLeft);
+  }, 1000);
+}
+
+// End / Score
+// function endQuiz() {
+//   clearInterval(timerInterval);
+//   score = 0;
+//   userAnswers.forEach((ans, i) => { if (ans === questions[i].answer) score++; });
+
+//   let resultHTML = `<h2>Test Completed</h2><h3>Your Score: ${score}/${questions.length}</h3><h3>Review</h3><ol>`;
+//   questions.forEach((q, i) => {
+//     resultHTML += `<li><b>${q.question}</b><br>Your answer: ${userAnswers[i] || "No answer"}<br>Correct: ${q.answer}</li>`;
+//   });
+//   resultHTML += "</ol>";
+
+//   document.getElementById("quiz-container").innerHTML = resultHTML;
+//   document.getElementById("timer").style.display = "none";
+// }
+function endQuiz() {
+  if (!confirm("Are you sure you want to submit your test?")) return;
+  clearInterval(timerInterval);
+
+  // Calculate score
+  score = 0;
+  userAnswers.forEach((ans, i) => {
+    if (ans === questions[i].answer) score++;
+  });
+
+let resultHTML = `
+<h2>✅ Test Completed</h2>
+<p><strong>Name:</strong> ${studentName}</p>
+<p><strong>Class:</strong> ${studentClass}</p>
+${studentDept ? `<p><strong>Department:</strong> ${studentDept}</p>` : ""}
+${studentSubject ? `<p><strong>Subject:</strong> ${studentSubject}</p>` : ""}
+<p class="score-text">Your Score: <strong>${score}/${questions.length}</strong></p>
+<hr>
+<h3>Review Answers</h3>
+<ol class="review-list">
+`;
+
+
+  questions.forEach((q, i) => {
+    resultHTML += `
+      <li>
+        <p class="q-text">${q.question}</p>
+        <p>Your answer: <span class="${userAnswers[i] === q.answer ? 'correct' : 'incorrect'}">
+          ${userAnswers[i] || "No Answer"}
+        </span></p>
+        <p>Correct answer: <strong>${q.answer}</strong></p>
+      </li>
+    `;
+  });
+
+  resultHTML += `</ol>
+      <button class="next-student-btn" onclick="resetQuiz()">Next Student</button>
+    </div>
+  `;
+
+  document.getElementById("quiz-container").innerHTML = resultHTML;
+  document.getElementById("timer").style.display = "none";
+}
+// 
+function resetQuiz() {
+    // Reset data
+    currentQuestionIndex = 0;
+    score = 0;
+    timeLeft = 900;
+    userAnswers = new Array(questions.length).fill(null);
+
+    // Clear previous student details
+    studentName = "";
+    studentClass = "";
+    studentDept = "";
+    studentSubject = "";
+
+    // Reset form fields
+    document.getElementById("studentName").value = "";
+    document.getElementById("studentClass").value = "";
+    document.getElementById("studentDept").value = "";
+    document.getElementById("studentSubject").value = "";
+
+    // Hide quiz and show start screen again
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('startScreen').style.display = 'block';
+    document.getElementById('timer').style.display = 'none'; // Hide timer until new quiz starts
+}
+
+
+// Initialize
+window.onload = function() {
+  loadQuestion();
+  startTimer();
+};
+</script>
+</body>
+</html> 

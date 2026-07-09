@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Excel Hub CBT Portal</title>
+  <style>
+    :root {
+      --bg:#f9fafb; --panel:#fff; --muted:#6b7280; --accent:#1f2937; 
+      --brand:#228B22; --radius:12px; --gap:16px;
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+     --bg-gradient: linear-gradient(135deg, #f6f9ff 0%, #e9f1ff 50%, #fef6fb 100%);
+     --card-bg: #ffffff;
+     --primary: #e63946;
+     --primary-dark: #b71c1c;
+     --muted: #6b7280;
+     --accent: #0066ff;
+     --radius: 16px;
+     --shadow-1: 0 8px 24px rgba(22, 28, 45, 0.08);
+     --shadow-2: 0 4px 12px rgba(22, 28, 45, 0.06); 
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#111827;line-height:1.4}
+
+    /* Header + Navbar */
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      background:var(--brand);color:#fff;padding:12px 18px;
+      position:relative;
+    }
+    header h1{margin:0;font-size:1.05rem;letter-spacing:1px}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;align-items:center}
+    nav ul li{position:relative}
+    nav ul li a{
+      color:#fff;text-decoration:none;font-weight:600;padding:6px 10px;display:block;
+    }
+    nav ul li a:hover{background:rgba(255,255,255,0.15);border-radius:6px}
+
+    /* Dropdown */
+    nav ul li ul{
+      position:absolute;top:100%;left:0;background:var(--brand);
+      padding:6px 0;margin:0;border-radius:0 0 10px 10px;display:none;
+      min-width:180px;z-index:10;
+    }
+    nav ul li:hover ul{display:block}
+    nav ul li ul li a{padding:8px 14px;font-weight:500}
+    nav ul li ul {
+  max-height: 300px;     /* Adjust height */
+  overflow-y: auto;      /* Enables vertical scroll */
+}
+
+
+    /* Layout */
+    .container{max-width:1080px;margin:28px auto;padding:18px}
+    .panel{background:var(--panel);border-radius:var(--radius);
+      box-shadow:0 6px 20px rgba(15,23,42,0.06);padding:28px}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:22px}
+    @media(max-width:920px){.grid{grid-template-columns:1fr} .aside{order:-1}}
+
+    .class-row{display:flex;gap:8px;align-items:center}
+    .class-btn{background:transparent;border:1px solid rgba(31,41,55,0.12);
+      padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700;color:var(--accent)}
+    .class-btn.active{background:rgba(31,41,55,0.06);box-shadow:0 6px 12px rgba(31,41,55,0.06)}
+
+    form{max-width:520px}
+    label{display:block;font-weight:700;margin-bottom:8px}
+    input[type="text"], select{
+      width:100%;padding:10px;border-radius:8px;
+      border:1px solid #e6e9ef;margin-bottom:16px;font-size:1rem
+    }
+    .radio-row{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .radio-row label{font-weight:600;margin-right:8px}
+    button.cta{
+      display:inline-block;width:100%;padding:12px;border-radius:10px;
+      border:none;background:var(--accent);color:white;font-weight:700;cursor:pointer
+    }
+    button.cta:hover{opacity:.95}
+
+    .subject-popup{
+      position:absolute;top:100%;left:0;background:#fff;border-radius:10px;
+      box-shadow:0 14px 40px rgba(2,6,23,0.08);padding:10px;display:none;
+      min-width:180px;z-index:60
+    }
+    .subject-popup ul{list-style:none;padding:0;margin:0}
+    .subject-popup li{padding:6px 8px;border-radius:6px;font-size:0.95rem}
+    .subject-popup li:hover{background:#f3f4f6}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:.95rem}
+    .image-container img {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 14px;
+    box-shadow: var(--shadow-2);
+    border: 6px solid rgba(255,255,255,0.6);
+    transition: 0.3s;
+}
+
+.image-container img:hover {
+    transform: translateY(-6px) rotate(-1deg) scale(1.02);
+}
+.text-content {
+    padding-right: 8px;
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.1;
+    margin-bottom: 14px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #0f172a, var(--accent)); 
+    -webkit-background-clip: text;
+  }
+p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    color: var(--muted);
+}
+
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>Excel Hub — CBT Portal</h1>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+
+      <!-- SSS1 -->
+      <li>
+        <a href="#">SSS1 ▾</a>
+        <ul>
+          <li><a href="accounts.ss1.html">Accounts</a></li>
+          <li><a href="agricultural-science.ss1.html">Agriculture</a></li>
+          <li><a href="biology.ss1.html">Biology</a></li>
+          <li><a href="chemistry.ss1.html">Chemistry</a></li>
+          <li><a href="civic.ss1.html">Civic</a></li>
+          <li><a href="commerce.ss1.html">Commerce</a></li>
+          <li><a href="computer.ss1.html">Computer Studies</a></li>
+          <li><a href="crs.ss1.html">CRS</a></li>
+          <li><a href="economics.ss1.html">Economics</a></li>
+          <li><a href="english.ss1.html">English</a></li>
+          <li><a href="government.ss1.html">Government</a></li>
+          <li><a href="literature.ss1.html">Literature</a></li>
+          <li><a href="marketing.ss1.html">Marketing</a></li>
+          <li><a href="mathematics.ss1.html">Mathematics</a></li>
+          <li><a href="physics.ss1.html">Physics</a></li>
+          <li><a href="yoruba.ss1.html">Yoruba</a></li>
+        </ul>
+      </li>
+
+      <!-- SSS2 -->
+      <li>
+        <a href="#">SSS2 ▾</a>
+        <ul>
+          <li><a href="accounts.ss2.html">Accounts</a></li>
+          <li><a href="agricultural-science.ss2.html">Agriculture Science</a></li>
+          <li><a href="biology.ss2.html">Biology</a></li>
+          <li><a href="chemistry.ss2.html">Chemistry</a></li>
+          <li><a href="civic.ss2.html">Civic</a></li>
+          <li><a href="commerce.ss2.html">Commerce</a></li>
+          <li><a href="computer.ss2.html">Computer Studies</a></li>
+          <li><a href="crs.ss2.html">CRS</a></li>
+          <li><a href="economics.ss2.html">Economics</a></li>
+          <li><a href="english.ss2.html">English</a></li>
+          <li><a href="government.ss2.html">Government</a></li>
+          <li><a href="literature.ss2.html">Literature</a></li>
+          <li><a href="marketing.ss2.html">Marketing</a></li>
+          <li><a href="mathematics.ss2.html">Mathematics</a></li>
+          <li><a href="physics.ss2.html">Physics</a></li>
+          <li><a href="yoruba.ss2.html">Yoruba</a></li>
+        </ul>
+      </li>
+
+      <!-- Settings -->
+      <li>
+        <a href="#">Settings ▾</a>
+        <ul>
+          <li><a href="#" id="changePasswordBtn">Change Password</a></li>
+          <li><a href="Login.html" onclick="logout()">Logout</a></li>
+        </ul>
+      </li>
+
+      <li><a href="help.html" id="helpLink">Help</a></li>
+      <li><a href="Login.html" onclick="logout()">Logout</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <div class="container">
+    <div class="panel grid">
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="text-content">
+            <h1>Welcome to Excel Hub CBT Examination</h1>
+            <p>Excel Hub CBT Examination Portal is an innovative online testing platform designed to provide students with a seamless, interactive, and efficient examination experience. The portal enables schools and learners to conduct and take Computer-Based Tests (CBT) across various subjects with ease.
+
+It supports learning, revision, and assessment by offering well-structured quizzes, practice tests, and real examination simulations. Students receive instant feedback, enabling them to track their performance and improve academically.
+
+The portal promotes fair assessment, digital literacy, and academic excellence, ensuring that every learner has access to reliable testing tools that reflect modern educational standards.
+
+Key Features Include:
+<ul>
+  <li>Easy-to-navigate online examination interface</li>
+  <li>Instant scoring and performance feedback</li>
+  <li>Multiple subjects and grade levels supported</li>
+  <li>Secure and reliable test management</li>
+  <li>Accessible on computers and mobile devices</li>
+</ul>
+At Excel Hub, we believe in raising confident, knowledgeable, and successful learners — one test at a time.</p>
+        </div>
+
+        
+    </div>
+</body>
+</html>
+
+
+      <aside class="aside">
+        <form id="cbtForm" class="panel" novalidate>
+          <div class="image-container">
+            <img src="ChatGPT Image Nov 9, 2025, 12_45_32 AM.png" alt="School Image">
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="subjectPopup" class="subject-popup" aria-hidden="true"></div>
+  <footer>
+    &copy; 2024 Excel Hub CBT Portal. All rights reserved.
+
+  <script>
+    (function(){
+      const SUBJECT_MAP = {
+        Art: {
+          setA:['English','Literature in English','Fine Arts','Government'],
+          setB:['English','Literature in English','Economics','CRS / IRS'],
+          setC:['English','Fine Arts','Government','Economics']
+        },
+        Science: {
+          setA:['English','Mathematics','Basic Science'],
+          setB:['English','Mathematics','Physics','Chemistry'],
+          setC:['Biology','Chemistry','Physics','Agricultural Science']
+        },
+        Business: {
+          setA:['Commerce','Business Studies','Accounting'],
+          setB:['Commerce','Accounting','Marketing'],
+          setC:['Accounting','Commerce','Marketing','Civic Education']
+        }
+      };
+
+      function slugify(s){return s.toLowerCase().replace(/[\/\s]+/g,'-').replace(/[^a-z0-9\-]/g,'');}
+      const classButtons=document.querySelectorAll('.class-btn');
+      const hidden=document.getElementById('questionSetHidden');
+      const subjectSelect=document.getElementById('subject');
+      const deptRadios=document.querySelectorAll('input[name="dept"]');
+      const popup=document.getElementById('subjectPopup');
+
+      function setActiveButton(btn){
+        classButtons.forEach(b=>b.classList.remove('active'));
+        if(btn){btn.classList.add('active');hidden.value=btn.dataset.value;}
+      }
+      setActiveButton(classButtons[0]);
+
+      function getCurrentDept(){return document.querySelector('input[name="dept"]:checked').value;}
+      function getCurrentClassKey(){return hidden.value||(classButtons[0]&&classButtons[0].dataset.value);}
+
+      function populateSubjects(){
+        const dept=getCurrentDept();
+        const classKey=getCurrentClassKey();
+        const list=(SUBJECT_MAP[dept]&&SUBJECT_MAP[dept][classKey])||[];
+        subjectSelect.innerHTML='';
+        const placeholder=document.createElement('option');
+        placeholder.value='';placeholder.text='Select Subject';
+        subjectSelect.appendChild(placeholder);
+        list.forEach(s=>{
+          const opt=document.createElement('option');
+          opt.value=slugify(s);
+          opt.text=s;
+          subjectSelect.appendChild(opt);
+        });
+      }
+
+      classButtons.forEach(b=>{
+        b.addEventListener('click',function(){setActiveButton(this);populateSubjects();});
+      });
+      deptRadios.forEach(r=>r.addEventListener('change',populateSubjects));
+      populateSubjects();
+
+      document.getElementById('cbtForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        const name=document.getElementById('studentName').value.trim();
+        const subjectVal=subjectSelect.value;
+        const classSet=hidden.value;
+        const dept=getCurrentDept();
+        if(!name){alert('Please enter the student name.');return;}
+        if(!classSet){alert('Select a class (SSS1/SSS2/SSS3).');return;}
+        if(!subjectVal){alert('Please pick a subject.');return;}
+        const targetFile=subjectVal+'.html';
+        const params=new URLSearchParams({name,class:classSet,dept,subject:subjectVal});
+        window.location.href=targetFile+'?'+params.toString();
+      });
+
+      document.getElementById('helpLink').addEventListener('click',function(e){
+        e.preventDefault();
+        alert('Fill Student Name, choose Class and Department, then pick Subject and click START.');
+      });
+      
+    })();
+  </script>
+</body>
+</html>
